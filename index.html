@@ -5,19 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f3fd1">
 <title>쉐도잉 노트</title>
+<meta name="description" content="유튜브 영상으로 문장마다 멈춰 따라 말하고, 발음 점수와 표현 노트로 복습하는 무료 쉐도잉 연습장. 영어·프랑스어·스페인어 등 여러 언어.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쉐도잉 노트">
+<meta property="og:title" content="쉐도잉 노트 · 유튜브로 따라 말하기">
+<meta property="og:description" content="문장마다 멈춰 따라 말하고, 발음 점수와 표현 노트로 복습해요. 영어·프랑스어·스페인어 등 여러 언어.">
+<meta property="og:url" content="https://suahat.github.io/shadowing/">
+<meta property="og:image" content="https://suahat.github.io/shadowing/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="쉐도잉 노트">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#15171c,#eef0f5);--sub:light-dark(#5d6270,#a3a8b5);--line:light-dark(#e3e5ea,#2a2e37);--panel:light-dark(#f4f5f8,#1a1d24);--blue:light-dark(#1f3fd1,#7f97ff);--blueSoft:light-dark(#e6ebff,#1f2850);--rec:#ff4f45;--ok:light-dark(#0f8a4b,#4fd38d);--miss:light-dark(#d1342b,#ff7a72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#15171c;--sub:#5d6270;--line:#e3e5ea;--panel:#f4f5f8;--blue:#1f3fd1;--blueSoft:#e6ebff;--rec:#ff4f45;--recGlow:rgba(255,79,69,.25);--ok:#0f8a4b;--miss:#d1342b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111318;--ink:#eef0f5;--sub:#a3a8b5;--line:#2a2e37;--panel:#1a1d24;--blue:#7f97ff;--blueSoft:#1f2850;--ok:#4fd38d;--miss:#ff7a72}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111318;--ink:#eef0f5;--sub:#a3a8b5;--line:#2a2e37;--panel:#1a1d24;--blue:#7f97ff;--blueSoft:#1f2850;--ok:#4fd38d;--miss:#ff7a72}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,"Noto Sans",sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 12px}
 h1{font-size:22px;margin:0;letter-spacing:-.02em}
 button,input,textarea,select{font:inherit;color:inherit}
-button{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
 button:active{transform:scale(.97)}
 button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
 button.on{background:var(--blueSoft);border-color:var(--blue);color:var(--blue);font-weight:700}
@@ -40,7 +57,7 @@ label{display:block;font-weight:500;margin:14px 0 6px}
 .row>button{flex:1 1 auto}
 .mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:12px;border-radius:30px;background:var(--rec);border-color:var(--rec);color:#fff;font-weight:700;font-size:17px}
 .mic.live{animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--rec) 25%,transparent)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px var(--recGlow)}}
 @media(prefers-reduced-motion:reduce){.mic.live{animation:none}}
 .result{margin-top:14px;display:none}
 .result.show{display:block}
@@ -52,6 +69,13 @@ label{display:block;font-weight:500;margin:14px 0 6px}
 audio{width:100%;margin-top:8px;height:40px}
 .ai{white-space:pre-wrap;background:var(--blueSoft);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px;display:none}
 .ai.show{display:block}
+.fb{margin-top:10px;font-size:15px}
+.fb:empty{display:none}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:3px 0}
+.fb .x{color:var(--miss);font-weight:700}
+.fb .tip{color:var(--sub);font-size:14px;margin-top:8px}
+.w-extra{color:var(--sub);text-decoration:line-through}
 .list{list-style:none;padding:0;margin:0;max-height:360px;overflow-y:auto;border:1px solid var(--line);border-radius:14px}
 .list li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
 .list li:last-child{border-bottom:0}
@@ -82,6 +106,11 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .empty{color:var(--sub);text-align:center;padding:28px 8px;font-size:15px}
 #noteBadge{font-weight:700;color:var(--blue)}
 .rec p{margin:4px 0 0;color:var(--sub);font-size:14px}
+select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.policy p{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.policy b{color:var(--ink)}
+.policy a{color:var(--blue)}
+.lt{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--sub);margin-left:6px;font-weight:500;vertical-align:3px}
 </style>
 </head>
 <body>
@@ -97,9 +126,11 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 <!-- 설정 화면 -->
 <section id="setup">
   <div class="panel">
-    <label for="url" style="margin-top:0">유튜브 링크</label>
+    <label for="lang" style="margin-top:0">공부할 언어</label>
+    <select id="lang"></select>
+    <label for="url">유튜브 링크</label>
     <input id="url" placeholder="https://youtu.be/..." inputmode="url" autocomplete="off">
-    <label for="script">영어 스크립트 (시간 포함)</label>
+    <label for="script" id="scriptLabel">영어 스크립트 (시간 포함)</label>
     <textarea id="script" placeholder="0:01&#10;How you doin'?&#10;0:03&#10;I'm fine, thanks.&#10;&#10;또는 .srt 자막 내용을 그대로 붙여넣기"></textarea>
     <p class="hint">PC 유튜브에서 영상 설명란 → '스크립트 표시' → 전체 드래그해서 복사 후 붙여넣으면 돼요. .srt 자막도 됩니다.</p>
     <label class="check"><input type="checkbox" id="merge" checked> 짧은 조각을 문장 단위로 합치기</label>
@@ -107,14 +138,18 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
     <p class="hint" id="setupErr"></p>
   </div>
   <h2>추천 채널</h2>
-  <p class="hint" style="margin-top:-4px">누르면 유튜브에서 채널 영상이 열려요. 마음에 드는 영상 링크를 복사해 위에 붙여넣으세요. 영어 자막(스크립트)이 있는 영상이어야 해요.</p>
+  <p class="hint" style="margin-top:-4px" id="recHint">누르면 유튜브 검색 결과가 열려요. 마음에 드는 영상 링크를 복사해 위에 붙여넣으세요. 자막(스크립트)이 있는 영상이어야 해요.</p>
   <div class="recs" id="recs"></div>
-  <details class="panel" style="margin-top:14px">
-    <summary>AI 교정 설정 (Claude API 키)</summary>
-    <label for="apiKey" style="margin-top:4px">Anthropic API 키</label>
-    <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
-    <p class="hint">키는 이 폰의 브라우저에만 저장돼요. console.anthropic.com에서 발급할 수 있어요. 키가 없어도 발음 비교 점수는 동작합니다.</p>
-    <button id="saveKey" style="margin-top:10px">저장</button>
+  <details class="panel" id="privacy" style="margin-top:14px">
+    <summary>개인정보·이용 안내</summary>
+    <div class="policy">
+      <p><b>회원가입도, 서버도 없어요.</b> 이 사이트는 정보를 따로 모으지 않고, 방문 통계 도구도 쓰지 않아요.</p>
+      <p><b>내 폰에만 저장돼요.</b> 붙여넣은 스크립트, 점수, 표현 노트는 이 브라우저 저장소(localStorage)에만 남아요. 아래 버튼으로 언제든 모두 지울 수 있어요.</p>
+      <p><b>목소리.</b> 따라 말하기는 브라우저의 음성 인식 기능을 써요. 이때 목소리가 브라우저 회사(안드로이드·크롬은 Google, 아이폰은 Apple) 서버로 보내져 글자로 바뀔 수 있어요. 녹음한 내 목소리는 화면을 닫으면 사라지고 어디에도 올라가지 않아요.</p>
+      <p><b>외부 서비스.</b> 영상은 유튜브 공식 플레이어(개인정보 보호 강화 모드)로 재생되고, 글꼴은 Google Fonts에서 받아요. 이 과정은 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>을 따라요.</p>
+      <p><b>저작권.</b> 영상과 자막의 저작권은 각 원작자에게 있어요. 이 사이트는 영상을 저장하거나 내려받지 않고 유튜브에서 바로 재생만 해요. 개인 공부용으로 써 주세요.</p>
+    </div>
+    <button id="wipe" style="width:100%;margin-top:10px">이 폰에 저장된 내 기록 모두 지우기</button>
   </details>
 </section>
 
@@ -123,8 +158,8 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
   <div class="player"><div id="yt"></div><div class="msg" id="playerMsg">영상 불러오는 중…</div></div>
 
   <div class="card">
-    <div class="meta"><span id="pos">1 / 1</span><span class="status" id="status">재생 전</span></div>
-    <div class="line" id="line"></div>
+    <div class="meta"><span><span id="langTag"></span><span id="pos">1 / 1</span></span><span class="status" id="status">재생 전</span></div>
+    <div class="line" id="line" dir="auto"></div>
     <div class="row">
       <button id="prev">◀ 이전</button>
       <button id="replay" class="primary">↻ 듣기</button>
@@ -136,7 +171,8 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
       <button id="rateBtn">속도 1.0×</button>
     </div>
     <button class="mic" id="mic">● 따라 말하기</button>
-    <label class="check"><input type="checkbox" id="keepAudio" checked> 내 목소리 녹음해서 다시 듣기</label>
+    <label class="check"><input type="checkbox" id="keepAudio"> 내 목소리 녹음해서 다시 듣기</label>
+    <p class="hint" id="keepHint" hidden>폰에 따라 녹음과 음성 인식을 함께 켜면 인식이 잘 안 될 수 있어요. 점수가 안 나오면 녹음을 꺼 주세요.</p>
     <button id="saveLine" style="width:100%;margin-top:10px">☆ 이 문장 표현 노트에 저장</button>
 
     <div class="result" id="result">
@@ -144,8 +180,7 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
       <div class="words" id="words"></div>
       <div class="said" id="said"></div>
       <audio id="myAudio" controls hidden></audio>
-      <button id="aiBtn" style="width:100%;margin-top:10px">AI 발음 교정 받기</button>
-      <div class="ai" id="aiOut"></div>
+      <div class="fb" id="fb"></div>
     </div>
   </div>
 
@@ -155,7 +190,6 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
   <h2>클립 리포트</h2>
   <div class="panel">
     <p style="margin:0 0 10px" id="reportInfo">문장을 따라 말할수록 리포트가 정확해져요.</p>
-    <button class="primary" id="reportBtn" style="width:100%">AI 종합 조언 + 표현 정리 받기</button>
     <div class="ai" id="reportOut"></div>
   </div>
 </section>
@@ -169,24 +203,54 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
   <details class="panel" style="margin-top:12px">
     <summary>직접 추가하기</summary>
     <label for="newExpr" style="margin-top:4px">표현</label>
-    <input id="newExpr" placeholder="e.g. hang in there" autocomplete="off">
+    <input id="newExpr" placeholder="e.g. hang in there" autocomplete="off" dir="auto">
     <label for="newMean">뜻</label>
     <input id="newMean" placeholder="힘내, 버텨" autocomplete="off">
     <button class="primary" id="addNote" style="width:100%;margin-top:12px">노트에 추가</button>
   </details>
   <ul class="notes" id="noteList"></ul>
-  <p class="empty" id="noteEmpty">아직 저장한 표현이 없어요.<br>클립 리포트를 받으면 핵심 표현과 숙어가 여기에 자동으로 모이고, 연습 화면에서 문장을 직접 저장할 수도 있어요.</p>
+  <p class="empty" id="noteEmpty">아직 저장한 표현이 없어요.<br>연습 화면에서 문장을 저장하거나, 위의 "직접 추가하기"로 표현을 모아 보세요.</p>
 </section>
 </div>
 
 <script>
 {
-const MODEL = 'claude-sonnet-5-5';
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
+
+/* ---------- 언어 ---------- */
+// sr: 음성 인식 언어, en: 영어 이름(검색용), nat: 그 언어로 된 이름, seg: 띄어쓰기 없는 언어
+const LANGS = [
+  { code: 'en-US', name: '영어 (미국)', en: 'English', nat: 'English', ex: "How you doin'?|I'm fine, thanks.", expr: 'hang in there', tips: '연음, 강세, 약모음(schwa), 끝소리 탈락, th·r·l·f·v 등 한국인이 자주 하는 실수' },
+  { code: 'en-GB', name: '영어 (영국)', en: 'English', nat: 'English', ex: "Fancy a cuppa?|Yes, cheers.", expr: 'fair enough', tips: '영국식 모음(bath, lot), 끝 r 묵음, t 성문음, 강세와 억양' },
+  { code: 'fr-FR', name: '프랑스어', en: 'French', nat: 'français', ex: "Ça va ?|Oui, ça va bien, merci.", expr: 'ça marche', tips: '리에종·앙셴망(연음), 비모음(an, on, in), 목젖 r, 묵음 끝자음, u와 ou 구분, 단어 강세 없이 끝음절에 오는 리듬' },
+  { code: 'fr-CA', name: '프랑스어 (캐나다)', en: 'Quebec French', nat: 'français québécois', ex: "Comment ça va ?|Ça va bien !", expr: 'pantoute', tips: '퀘벡식 모음, t·d 뒤 ts·dz 소리, 리에종, 비모음' },
+  { code: 'es-ES', name: '스페인어 (스페인)', en: 'Spanish', nat: 'español', ex: "¿Qué tal?|Muy bien, gracias.", expr: 'vale', tips: 'r 탄음과 rr 굴림, b·v 같은 소리, 또렷한 다섯 모음, 강세 위치(악센트 부호), 모음끼리 이어 읽기, z·ce·ci의 th 소리' },
+  { code: 'es-MX', name: '스페인어 (중남미)', en: 'Latin American Spanish', nat: 'español latino', ex: "¿Qué onda?|Todo bien, ¿y tú?", expr: 'ahorita', tips: 'r 탄음과 rr 굴림, b·v 같은 소리, 또렷한 다섯 모음, 강세 위치, 모음끼리 이어 읽기' },
+  { code: 'de-DE', name: '독일어', en: 'German', nat: 'Deutsch', ex: "Wie geht's?|Gut, danke.", expr: 'na ja', tips: 'ü·ö·ä 모음, ch 소리(ich/ach), 끝소리 무성음화, 장모음과 단모음, 목젖 r, 복합어 강세' },
+  { code: 'it-IT', name: '이탈리아어', en: 'Italian', nat: 'italiano', ex: "Come stai?|Bene, grazie.", expr: 'magari', tips: '겹자음 길게 끊기, 굴리는 r, gli·gn 소리, 열린 e·o, 강세 위치' },
+  { code: 'pt-BR', name: '포르투갈어 (브라질)', en: 'Brazilian Portuguese', nat: 'português', ex: "Tudo bem?|Tudo ótimo!", expr: 'beleza', tips: '비모음(ão, em), t·d가 치·지로 바뀌는 소리, 첫 r의 ㅎ 소리, 끝 모음 약화' },
+  { code: 'pt-PT', name: '포르투갈어 (포르투갈)', en: 'European Portuguese', nat: 'português europeu', ex: "Está tudo bem?|Sim, obrigado.", expr: 'fixe', tips: '모음 약화와 탈락, 비모음, s의 sh 소리, 목젖 r' },
+  { code: 'nl-NL', name: '네덜란드어', en: 'Dutch', nat: 'Nederlands', ex: "Hoe gaat het?|Goed, dank je.", expr: 'gezellig', tips: 'g·ch 목소리, ui·eu·ij 이중모음, 장단모음, 끝소리 무성음화' },
+  { code: 'sv-SE', name: '스웨덴어', en: 'Swedish', nat: 'svenska', ex: "Hur mår du?|Bra, tack.", expr: 'lagom', tips: '높낮이 악센트, 장단음, sj 소리, å·ä·ö 모음' },
+  { code: 'pl-PL', name: '폴란드어', en: 'Polish', nat: 'polski', ex: "Jak się masz?|Dobrze, dziękuję.", expr: 'no właśnie', tips: '자음 묶음, sz·cz·ś·ć 구분, 비모음 ą·ę, 끝에서 두 번째 음절 강세' },
+  { code: 'ru-RU', name: '러시아어', en: 'Russian', nat: 'русский', ex: "Как дела?|Хорошо, спасибо.", expr: 'ничего себе', tips: '강세 위치와 약모음(аканье), 연음(ь), 굴리는 р, ы 소리' },
+  { code: 'tr-TR', name: '튀르키예어', en: 'Turkish', nat: 'Türkçe', ex: "Nasılsın?|İyiyim, teşekkürler.", expr: 'kolay gelsin', tips: '모음조화, ı·ü·ö 모음, ğ 장음화, 끝음절 강세' },
+  { code: 'ar-SA', name: '아랍어', en: 'Arabic', nat: 'العربية', ex: "كيف حالك؟|بخير، شكراً.", expr: 'إن شاء الله', tips: '목구멍 자음(ع, ح, ق), 강세 자음, 장단모음, 쌍자음' },
+  { code: 'hi-IN', name: '힌디어', en: 'Hindi', nat: 'हिन्दी', ex: "आप कैसे हैं?|मैं ठीक हूँ, धन्यवाद।", expr: 'कोई बात नहीं', tips: '유기음·무기음 구분, 권설음, 비모음, 장단모음' },
+  { code: 'vi-VN', name: '베트남어', en: 'Vietnamese', nat: 'Tiếng Việt', ex: "Bạn khỏe không?|Mình khỏe, cảm ơn.", expr: 'không sao', tips: '여섯 성조, 끝자음 막힘소리, ư·ơ 모음' },
+  { code: 'th-TH', name: '태국어', en: 'Thai', nat: 'ภาษาไทย', seg: 1, ex: "สบายดีไหม|สบายดี ขอบคุณ", expr: 'ไม่เป็นไร', tips: '다섯 성조, 유기음·무기음, 장단모음, 끝자음' },
+  { code: 'id-ID', name: '인도네시아어', en: 'Indonesian', nat: 'Bahasa Indonesia', ex: "Apa kabar?|Baik, terima kasih.", expr: 'santai aja', tips: '굴리는 r, ng·ny 소리, 끝 k 성문음, 또렷한 모음' },
+  { code: 'ja-JP', name: '일본어', en: 'Japanese', nat: '日本語', seg: 1, ex: "元気？|うん、元気だよ。", expr: 'お疲れさま', tips: '장음·촉음(っ)·발음(ん) 박자, 고저 악센트, つ·ず 소리, 무성화 모음' },
+  { code: 'zh-CN', name: '중국어 (보통화)', en: 'Mandarin Chinese', nat: '中文', seg: 1, ex: "你好吗？|我很好，谢谢。", expr: '没问题', tips: '네 성조와 경성, 성조 변화(3성 연속, 不·一), 권설음 zh·ch·sh·r, ü 모음' },
+  { code: 'zh-TW', name: '중국어 (대만)', en: 'Taiwanese Mandarin', nat: '中文 (台灣)', seg: 1, ex: "你好嗎？|我很好，謝謝。", expr: '沒關係', tips: '네 성조와 경성, 성조 변화, 대만식 권설음 약화' },
+  { code: 'ko-KR', name: '한국어', en: 'Korean', nat: '한국어', ex: "잘 지냈어?|응, 잘 지냈어.", expr: '수고하셨습니다', tips: '연음, 받침 소리, 된소리·거센소리 구분, 억양' }
+];
+const LANG = Object.fromEntries(LANGS.map(l => [l.code, l]));
+const langOf = c => LANG[c] || LANG['en-US'];
 
 /* ---------- 스크립트 해석 ---------- */
 const toSec = s => s.trim().replace(',', '.').split(':').reduce((a, p) => a * 60 + parseFloat(p), 0);
@@ -229,7 +293,7 @@ function mergeSegs(segs){
   for (const s of segs){
     if (!cur) cur = { ...s };
     else { cur.text += ' ' + s.text; cur.end = s.end; }
-    if (/[.?!…"]$/.test(cur.text) || cur.end - cur.start >= 7){ out.push(cur); cur = null; }
+    if (/[.?!…"»”。！？؟।]$/.test(cur.text) || cur.end - cur.start >= 7){ out.push(cur); cur = null; }
   }
   if (cur) out.push(cur);
   return out;
@@ -259,6 +323,7 @@ function makePlayer(){
   if (player){ player.cueVideoById(S.vid); return; }
   player = new YT.Player('yt', {
     videoId: S.vid,
+    host: 'https://www.youtube-nocookie.com',
     playerVars: { playsinline: 1, rel: 0, cc_load_policy: 0, modestbranding: 1 },
     events: {
       onReady(){ ready = true; $('playerMsg').hidden = true; player.setPlaybackRate(rate); },
@@ -324,63 +389,144 @@ function render(){
   });
   const cur = ul.children[idx];
   if (cur) cur.scrollIntoView({ block: 'nearest' });
-  const done = Object.keys(S.attempts).length;
-  $('reportInfo').textContent = done
-    ? `${S.segs.length}문장 중 ${done}문장 연습 · 평균 ${Math.round(Object.values(S.attempts).reduce((a, b) => a + b.score, 0) / done)}점`
-    : '문장을 따라 말할수록 리포트가 정확해져요.';
+  renderReport();
   renderStatus();
 }
 
+function renderReport(){
+  const ids = Object.keys(S.attempts).map(Number).filter(i => S.segs[i]);
+  const out = $('reportOut');
+  if (!ids.length){ $('reportInfo').textContent = '문장을 따라 말할수록 리포트가 정확해져요.'; out.classList.remove('show'); return; }
+  const avg = Math.round(ids.reduce((a, i) => a + S.attempts[i].score, 0) / ids.length);
+  $('reportInfo').textContent = `${S.segs.length}문장 중 ${ids.length}문장 연습 · 평균 ${avg}점`;
+  const L = langOf(S.lang), cnt = {};
+  for (const i of ids) for (const w of compare(S.segs[i].text, S.attempts[i].said, S.lang).missed) cnt[w] = (cnt[w] || 0) + 1;
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const retry = ids.filter(i => S.attempts[i].score < 70).sort((a, b) => S.attempts[a].score - S.attempts[b].score).slice(0, 5);
+  const left = S.segs.length - ids.length;
+  let t = avg >= 85 ? '아주 좋아요! 다음엔 자막을 가리고 소리만 듣고 따라 해 보세요.' : avg >= 60 ? '잘하고 있어요. 자주 놓친 단어를 집중해서 다시 연습해 보세요.' : '속도를 0.75× 또는 0.6×로 낮춰서 한 문장씩 천천히 연습해 보세요.';
+  if (top.length) t += '\n\n자주 놓친 단어\n' + top.map(([w, n]) => `· ${w}` + (n > 1 ? ` (${n}번)` : '')).join('\n');
+  if (retry.length) t += '\n\n다시 연습할 문장\n' + retry.map(i => `· ${i + 1}번 (${S.attempts[i].score}점) ${S.segs[i].text}`).join('\n');
+  if (left) t += `\n\n아직 연습 안 한 문장이 ${left}개 있어요.`;
+  t += '\n\n' + L.name + ' 체크 포인트: ' + L.tips;
+  out.textContent = t; out.lang = L.code; out.classList.add('show');
+}
+
 /* ---------- 비교 채점 ---------- */
-const norm = t => t.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
-function compare(target, said){
-  const A = norm(target), B = norm(said);
+// 글자·숫자만 남기고 단어로 나눔. 악센트(é, ñ, ü)와 각 나라 글자를 그대로 둠.
+// 띄어쓰기 없는 언어(일본어·중국어·태국어)는 브라우저 단어 분리기, 없으면 글자 단위.
+const segCache = {};
+function norm(t, code){
+  const l = langOf(code);
+  t = String(t || '').normalize('NFC').toLocaleLowerCase(l.code).replace(/[’‘ʼ`´]/g, "'");
+  t = t.replace(/[^\p{L}\p{M}\p{N}' ]/gu, ' ');
+  if (l.seg){
+    if (window.Intl && Intl.Segmenter){
+      const sg = segCache[l.code] || (segCache[l.code] = new Intl.Segmenter(l.code, { granularity: 'word' }));
+      return [...sg.segment(t)].filter(x => x.isWordLike).map(x => x.segment);
+    }
+    return [...t.replace(/\s+/g, '')];
+  }
+  return t.split(/\s+/).map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean);
+}
+// 채점용으로만 악센트를 무시(라틴 문자, 베트남어 제외): "cafe"와 "café"를 같은 단어로 봄
+const fold = (w, code) => (code !== 'vi-VN' && /^[\p{Script=Latin}\p{M}\p{N}']+$/u.test(w)) ? w.normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss') : w;
+function compare(target, said, code){
+  const A0 = norm(target, code), B0 = norm(said, code), A = A0.map(w => fold(w, code)), B = B0.map(w => fold(w, code));
   const dp = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
   for (let i = A.length - 1; i >= 0; i--)
     for (let j = B.length - 1; j >= 0; j--)
       dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const hit = new Array(A.length).fill(false);
-  let i = 0, j = 0;
+  const hit = new Array(A.length).fill(false), pairs = [];
+  let i = 0, j = 0, gi = 0, gj = 0;
+  // 맞은 단어 사이의 빈칸을 비교해 "이렇게 들렸어요" 목록을 만듦
+  const gap = (ei, ej) => {
+    const t = A0.slice(gi, ei), m = B0.slice(gj, ej);
+    if (t.length) pairs.push({ want: t, got: m });
+  };
   while (i < A.length && j < B.length){
-    if (A[i] === B[j]){ hit[i] = true; i++; j++; }
+    if (A[i] === B[j]){ gap(i, j); hit[i] = true; i++; j++; gi = i; gj = j; }
     else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
   }
+  gap(A.length, B.length);
   const score = A.length ? Math.round(hit.filter(Boolean).length / A.length * 100) : 0;
-  return { words: A, hit, score, missed: A.filter((w, k) => !hit[k]) };
+  return { words: A0, hit, score, missed: A0.filter((w, k) => !hit[k]), pairs };
 }
 
 let audioUrls = {};
 function showResult(){
   const a = S && S.attempts[idx];
   $('result').classList.toggle('show', !!a);
-  $('aiOut').classList.toggle('show', !!(a && a.ai));
   $('myAudio').hidden = !audioUrls[idx];
   if (audioUrls[idx]) $('myAudio').src = audioUrls[idx];
   if (!a) return;
-  const r = compare(S.segs[idx].text, a.said);
+  const r = compare(S.segs[idx].text, a.said, S.lang);
   $('score').textContent = r.score;
-  const w = $('words'); w.textContent = '';
+  const w = $('words'); w.textContent = ''; w.lang = S.lang; w.dir = 'auto';
   r.words.forEach((word, k) => {
     const sp = document.createElement('span');
     sp.className = r.hit[k] ? 'w-ok' : 'w-miss';
-    sp.textContent = word + ' ';
+    sp.textContent = word + (langOf(S.lang).seg ? '' : ' ');
     w.appendChild(sp);
   });
   $('said').textContent = '인식된 내 말: ' + (a.said || '(인식 안 됨)');
-  $('aiOut').textContent = a.ai || '';
+  renderFeedback(r, a.said);
+}
+
+// 무료 피드백: 틀린 부분만 짚어 줌 (서버·API 키 없이 이 폰에서 계산)
+function renderFeedback(r, said){
+  const fb = $('fb'); fb.textContent = '';
+  if (!said) return;
+  const L = langOf(S.lang), sep = L.seg ? '' : ' ';
+  const head = document.createElement('div');
+  if (r.score === 100){ head.textContent = '완벽해요! 모든 단어가 인식됐어요. 이번엔 자막을 가리고 해 보세요.'; fb.appendChild(head); return; }
+  head.textContent = r.score >= 80 ? '거의 다 맞았어요. 아래 부분만 다시 해 보세요.' : r.score >= 50 ? '절반 넘게 맞았어요. 틀린 부분을 천천히 다시 해 보세요.' : '속도를 0.75×로 낮추고, 짧게 끊어서 다시 따라 해 보세요.';
+  fb.appendChild(head);
+  const ul = document.createElement('ul');
+  ul.lang = L.code; ul.dir = 'auto';
+  for (const p of r.pairs.slice(0, 6)){
+    const li = document.createElement('li');
+    const x = document.createElement('span'); x.className = 'x'; x.textContent = p.want.join(sep);
+    li.appendChild(x);
+    li.append(p.got.length ? ' → "' + p.got.join(sep) + '"(으)로 들렸어요' : ' → 인식되지 않았어요 (빠뜨렸거나 소리가 약했어요)');
+    ul.appendChild(li);
+  }
+  fb.appendChild(ul);
+  const tip = document.createElement('div'); tip.className = 'tip';
+  tip.textContent = L.name + ' 체크 포인트: ' + L.tips;
+  fb.appendChild(tip);
 }
 
 /* ---------- 음성 인식 + 녹음 ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, mediaRec = null, chunks = [], stream = null;
 
-async function startMic(){
-  if (!SR){ alertBox('이 브라우저는 음성 인식을 지원하지 않아요. 크롬이나 삼성 인터넷으로 열어 주세요.'); return; }
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IOS_SAFARI = IOS && !/CriOS|FxiOS|EdgiOS|NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//.test(navigator.userAgent);
+function noSRMessage(){
+  if (IOS && !IOS_SAFARI) return '아이폰에서는 사파리에서만 음성 인식이 돼요. 공유 버튼 → "Safari로 열기"를 눌러 주세요.';
+  if (IOS) return '이 사파리 버전은 음성 인식을 지원하지 않아요. iOS를 최신 버전으로 업데이트해 주세요.';
+  if (/Instagram|FBAN|FBAV|KAKAOTALK|NAVER/.test(navigator.userAgent)) return '앱 안의 브라우저에서는 음성 인식이 안 돼요. 오른쪽 위 메뉴 → "다른 브라우저로 열기"(크롬)를 눌러 주세요.';
+  return '이 브라우저는 음성 인식을 지원하지 않아요. 크롬으로 열어 주세요.';
+}
+function srErrorMessage(err){
+  switch (err){
+    case 'not-allowed': return IOS ? '마이크 권한을 허용해 주세요. (설정 → Safari → 마이크)' : '마이크 권한을 허용해 주세요. (주소창 왼쪽 자물쇠 → 권한)';
+    case 'service-not-allowed': return IOS ? '음성 인식이 꺼져 있어요. 설정 → 일반 → 키보드 → "받아쓰기 활성화"를 켜 주세요.' : '이 브라우저에서 음성 인식을 쓸 수 없어요. 크롬으로 열어 주세요.';
+    case 'audio-capture': return '마이크를 쓸 수 없어요. 다른 앱이 마이크를 쓰는 중이거나, "녹음해서 다시 듣기"와 충돌했을 수 있어요. 녹음을 끄고 다시 해 보세요.';
+    case 'network': return '음성 인식에 인터넷 연결이 필요해요. 연결을 확인해 주세요.';
+    case 'language-not-supported': return langOf(S.lang).name + ' 음성 인식을 이 기기에서 지원하지 않아요.' + (IOS ? ' 설정 → 일반 → 키보드에서 해당 언어 키보드를 추가하면 될 수도 있어요.' : '');
+    default: return '';
+  }
+}
+
+function startMic(){
+  if (!SR){ alertBox(noSRMessage()); return; }
   if (ready && player.getPlayerState() === 1) player.pauseVideo();
   const target = idx;
-  let finalText = '', interim = '';
+  let finalText = '', interim = '', errMsg = '';
   rec = new SR();
-  rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  rec.lang = langOf(S.lang).code; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
   rec.onresult = e => {
     interim = '';
     for (let k = e.resultIndex; k < e.results.length; k++){
@@ -390,118 +536,40 @@ async function startMic(){
     $('said').textContent = '듣는 중: ' + (finalText + interim);
     $('result').classList.add('show');
   };
-  rec.onerror = e => { if (e.error === 'not-allowed') alertBox('마이크 권한을 허용해 주세요.'); };
+  rec.onerror = e => { errMsg = srErrorMessage(e.error); };
   rec.onend = () => {
     const said = (finalText + interim).trim();
     if (mediaRec && mediaRec.state === 'recording') mediaRec.stop();
+    else if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
     $('mic').classList.remove('live'); $('mic').textContent = '● 따라 말하기';
     rec = null;
-    S.attempts[target] = { said, score: compare(S.segs[target].text, said).score, ai: '' };
+    if (!said && errMsg){ alertBox(errMsg); return; }
+    S.attempts[target] = { said, score: compare(S.segs[target].text, said, S.lang).score };
     save(); render(); showResult();
+    if (!said) $('said').textContent = '인식된 말이 없어요. 마이크 가까이에서 또박또박 다시 말해 보세요.' + ($('keepAudio').checked ? ' 계속 안 되면 "녹음해서 다시 듣기"를 꺼 주세요.' : '');
   };
-  if ($('keepAudio').checked && window.MediaRecorder){
-    try{
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      chunks = [];
-      mediaRec = new MediaRecorder(stream);
-      mediaRec.ondataavailable = e => chunks.push(e.data);
+  // 음성 인식은 버튼을 누른 순간 바로 시작해야 아이폰에서 막히지 않아요.
+  try{ rec.start(); }catch(e){ rec = null; alertBox('음성 인식을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.'); return; }
+  $('mic').classList.add('live'); $('mic').textContent = '■ 그만 말하기';
+  if ($('keepAudio').checked && window.MediaRecorder && navigator.mediaDevices){
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
+      if (!rec){ st.getTracks().forEach(t => t.stop()); return; }
+      stream = st; chunks = [];
+      mediaRec = new MediaRecorder(st);
+      mediaRec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       mediaRec.onstop = () => {
-        stream.getTracks().forEach(t => t.stop());
+        st.getTracks().forEach(t => t.stop());
+        if (stream === st) stream = null;
+        if (!chunks.length) return;
         if (audioUrls[target]) URL.revokeObjectURL(audioUrls[target]);
-        audioUrls[target] = URL.createObjectURL(new Blob(chunks, { type: mediaRec.mimeType }));
+        audioUrls[target] = URL.createObjectURL(new Blob(chunks, { type: mediaRec.mimeType || 'audio/mp4' }));
         if (idx === target) showResult();
       };
       mediaRec.start();
-    }catch(e){ mediaRec = null; }
+    }).catch(() => { mediaRec = null; });
   }
-  try{ rec.start(); }catch(e){ return; }
-  $('mic').classList.add('live'); $('mic').textContent = '■ 그만 말하기';
 }
 function alertBox(t){ $('said').textContent = t; $('result').classList.add('show'); }
-
-/* ---------- Claude ---------- */
-async function askClaude(prompt, out, btn, maxTokens = 1000){
-  const key = store.get('shadow:key', '');
-  if (!key){ out.textContent = '설정 화면에서 Anthropic API 키를 먼저 저장해 주세요. (상단 "새 클립" → AI 교정 설정)'; out.classList.add('show'); return null; }
-  btn.disabled = true; out.textContent = 'AI가 분석 중이에요…'; out.classList.add('show');
-  try{
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: 'user', content: prompt }] })
-    });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error && j.error.message || r.status);
-    const text = j.content.map(c => c.text || '').join('').trim();
-    out.textContent = text;
-    return text;
-  }catch(e){
-    out.textContent = 'AI 요청 실패: ' + e.message;
-    return null;
-  }finally{ btn.disabled = false; }
-}
-
-$('aiBtn').onclick = async () => {
-  const a = S.attempts[idx]; if (!a) return;
-  const r = compare(S.segs[idx].text, a.said);
-  const prompt = `너는 한국인 대학생을 가르치는 영어 쉐도잉·발음 코치야.
-미드 원문: "${S.segs[idx].text}"
-학생 발화를 음성 인식이 받아 적은 결과: "${a.said || '(인식 안 됨)'}"
-단어 일치율: ${r.score}점, 인식되지 않은 단어: ${r.missed.join(', ') || '없음'}
-인식되지 않거나 바뀐 단어는 발음이 불명확했을 가능성이 높다는 점을 고려해.
-한국어로 150단어 이내, 아래 형식으로 답해:
-1) 잘한 점 한 줄
-2) 교정 포인트: 문제 단어마다 원인(연음, 강세, 약모음, 끝소리 탈락, 한국인이 자주 하는 실수 등)과 고치는 법
-3) 다시 따라 하기: 원문을 끊어 읽기(/)와 강세(대문자)로 표시`;
-  const t = await askClaude(prompt, $('aiOut'), $('aiBtn'));
-  if (t){ a.ai = t; save(); }
-};
-
-$('reportBtn').onclick = () => {
-  const lines = S.segs.map((s, i) => {
-    const a = S.attempts[i];
-    return `${i + 1}. 원문: ${s.text}\n   인식: ${a ? (a.said || '(인식 안 됨)') + ` (${a.score}점)` : '(연습 안 함)'}`;
-  }).join('\n');
-  const prompt = `너는 한국인 대학생을 가르치는 영어 쉐도잉 코치야. 학생이 미드 클립 하나를 문장별로 따라 말했고, 음성 인식 결과와 단어 일치율이 아래와 같아.
-${lines}
-
-한국어로 아래 순서대로 정리해 줘. 제목은 [ ]로 감싸고, 마크다운 기호(#, *, **)는 쓰지 마.
-
-[발음 피드백]
-1) 총평 2~3줄 (평균 점수 포함)
-2) 반복되는 약점 TOP 3와 각각의 연습법
-3) 다시 연습할 문장 번호 3개와 이유
-
-[표현 정리]
-4) 핵심 표현: 이 클립에서 원어민이 자주 쓰는 표현 3~5개. 각각 "표현 — 뜻 / 원문 속 쓰임(문장 번호) / 내가 바꿔 써 볼 예문 1개"
-5) 숙어·구동사·관용구: 클립에 나온 idiom, phrasal verb, 슬랭을 모두 찾아서 "표현 — 직역하면 어색한 이유와 실제 뜻 / 비슷한 표현" 형식으로. 없으면 "없음"
-6) 원어민 말투 포인트: 축약(gonna, wanna), 연음, 감탄사, 말 끊김처럼 대본에서만 보이는 구어체 특징 2~3개
-
-[다음 연습]
-7) 다음 연습 때 해 볼 것 한 가지
-
-맨 끝에는 4번과 5번에서 정리한 표현 전부를 아래 JSON 배열로 <<<NOTES 와 NOTES>>> 사이에 넣어 줘. 다른 설명은 붙이지 마.
-<<<NOTES
-[{"expr":"영어 표현","meaning":"한국어 뜻","example":"바꿔 써 본 영어 예문","type":"핵심 표현 또는 숙어·구동사 또는 슬랭","line":문장번호}]
-NOTES>>>`;
-  askClaude(prompt, $('reportOut'), $('reportBtn'), 3000).then(t => {
-    if (!t) return;
-    const m = t.match(/<<<NOTES([\s\S]*?)(NOTES>>>|$)/);
-    let text = t.replace(/<<<NOTES[\s\S]*$/, '').trim(), added = 0;
-    if (m){
-      try{
-        const arr = JSON.parse(m[1].trim().replace(/^```(json)?|```$/g, ''));
-        for (const n of arr){
-          const i = (n.line | 0) - 1;
-          if (addNote({ expr: n.expr, meaning: n.meaning, example: n.example, type: n.type, vid: S.vid, i: S.segs[i] ? i : null, line: S.segs[i] ? S.segs[i].text : '' })) added++;
-        }
-        text += `\n\n✓ 표현 ${arr.length}개 정리 · 새로 ${added}개를 표현 노트에 저장했어요.`;
-      }catch(e){ text += '\n\n(표현 노트 자동 저장에 실패했어요. 다시 받아 보세요.)'; }
-    }
-    $('reportOut').textContent = text;
-    S.report = text; save();
-  });
-};
 
 /* ---------- 버튼 ---------- */
 $('mic').onclick = () => rec ? rec.stop() : startMic();
@@ -518,8 +586,34 @@ $('rateBtn').onclick = () => {
 };
 $('line').onclick = () => { if (hide){ $('line').classList.toggle('hide'); } };
 
-$('saveKey').onclick = () => { store.set('shadow:key', $('apiKey').value.trim()); $('saveKey').textContent = '저장됨 ✓'; };
-$('apiKey').value = store.get('shadow:key', '');
+// 예전 버전에서 저장한 API 키는 더 쓰지 않으니 지움
+try{ localStorage.removeItem('shadow:key'); }catch(e){}
+
+/* 언어 고르기 */
+LANGS.forEach(l => { const o = document.createElement('option'); o.value = l.code; o.textContent = l.name + (l.nat !== l.name ? ' · ' + l.nat : ''); $('lang').appendChild(o); });
+$('lang').value = LANG[store.get('shadow:lang', '')] ? store.get('shadow:lang') : 'en-US';
+function applyLang(){
+  const L = langOf($('lang').value);
+  store.set('shadow:lang', L.code);
+  $('scriptLabel').textContent = L.name.replace(/ \(.*\)$/, '') + ' 스크립트 (시간 포함)';
+  const [a, b] = L.ex.split('|');
+  $('script').placeholder = `0:01\n${a}\n0:03\n${b}\n\n또는 .srt 자막 내용을 그대로 붙여넣기`;
+  $('script').lang = L.code; $('script').dir = 'auto';
+  $('newExpr').placeholder = 'e.g. ' + L.expr;
+  renderRecs();
+}
+$('lang').onchange = applyLang;
+
+$('keepAudio').checked = !!store.get('shadow:keepAudio', false);
+$('keepHint').hidden = !$('keepAudio').checked;
+$('keepAudio').onchange = () => { store.set('shadow:keepAudio', $('keepAudio').checked); $('keepHint').hidden = !$('keepAudio').checked; };
+
+let wipeArm = false;
+$('wipe').onclick = () => {
+  if (!wipeArm){ wipeArm = true; $('wipe').textContent = '정말 지울까요? 한 번 더 누르면 모두 지워져요'; $('wipe').style.cssText = 'width:100%;margin-top:10px;color:var(--miss);border-color:var(--miss)'; return; }
+  try{ Object.keys(localStorage).filter(k => k.startsWith('shadow:')).forEach(k => localStorage.removeItem(k)); }catch(e){}
+  location.reload();
+};
 
 $('startBtn').onclick = () => {
   const vid = videoId($('url').value);
@@ -527,7 +621,7 @@ $('startBtn').onclick = () => {
   if (!vid){ $('setupErr').textContent = '유튜브 링크를 확인해 주세요.'; return; }
   if (!segs.length){ $('setupErr').textContent = '스크립트에서 시간과 문장을 찾지 못했어요. 시간(0:01)이 포함된 형태로 붙여넣어 주세요.'; return; }
   if ($('merge').checked) segs = mergeSegs(segs);
-  S = { vid, segs, attempts: {} };
+  S = { vid, segs, attempts: {}, lang: $('lang').value };
   idx = 0; audioUrls = {};
   open();
 };
@@ -546,9 +640,12 @@ $('newBtn').onclick = () => view('setup');
 $('notesBtn').onclick = () => view(curView === 'notes' ? (backView === 'practice' && S ? 'practice' : 'setup') : 'notes');
 
 function open(){
+  if (!LANG[S.lang]) S.lang = 'en-US';
   save();
+  $('langTag').textContent = langOf(S.lang).name + ' · ';
+  $('line').lang = S.lang;
   view('practice');
-  $('setupErr').textContent = ''; $('reportOut').textContent = S.report || ''; $('reportOut').classList.toggle('show', !!S.report);
+  $('setupErr').textContent = '';
   phase = 'idle'; render(); showResult();
   if (ready) player.cueVideoById(S.vid); else loadYT();
 }
@@ -556,29 +653,31 @@ function open(){
 /* ---------- 표현 노트 ---------- */
 let notes = store.get('shadow:notes', []);
 let filter = '전체', delArm = null;
-const FILTERS = ['전체', '핵심 표현', '숙어·구동사', '문장', '안 외운 것'];
-const key = e => String(e || '').toLowerCase().replace(/[^a-z0-9' ]/g, '').trim();
+const FILTERS = ['전체', '표현', '문장', '안 외운 것'];
+const key = e => { const t = String(e || '').normalize('NFC').toLowerCase(); return t.replace(/[^\p{L}\p{M}\p{N}' ]/gu, '').replace(/\s+/g, ' ').trim() || t.trim(); };
 const saveNotes = () => { store.set('shadow:notes', notes); badge(); };
 const badge = () => { $('noteBadge').textContent = notes.length || ''; };
 function addNote(n){
   if (!n.expr || notes.some(x => key(x.expr) === key(n.expr))) return false;
-  let type = n.type || '핵심 표현';
-  if (/숙어|구동사|idiom|phrasal|슬랭|slang/i.test(type)) type = '숙어·구동사';
-  notes.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), expr: String(n.expr), meaning: String(n.meaning || ''), example: String(n.example || ''), type, vid: n.vid || null, i: n.i ?? null, line: String(n.line || ''), learned: false, added: Date.now() });
+  const type = n.type || '표현';
+  notes.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), expr: String(n.expr), meaning: String(n.meaning || ''), example: String(n.example || ''), type, lang: n.lang || null, vid: n.vid || null, i: n.i ?? null, line: String(n.line || ''), learned: false, added: Date.now() });
   saveNotes();
   return true;
 }
 function renderNotes(){
   const q = $('noteSearch').value.trim().toLowerCase();
   const quiz = $('quiz').checked;
+  const langs = [...new Set(notes.map(n => n.lang).filter(c => LANG[c]))];
+  const chips = langs.length > 1 ? FILTERS.concat(langs) : FILTERS;
+  if (!chips.includes(filter)) filter = '전체';
   const list = notes.filter(n =>
-    (filter === '전체' || (filter === '안 외운 것' ? !n.learned : n.type === filter)) &&
+    (filter === '전체' || (filter === '안 외운 것' ? !n.learned : filter === '표현' ? n.type !== '문장' : filter === '문장' ? n.type === '문장' : n.lang === filter)) &&
     (!q || (n.expr + ' ' + n.meaning).toLowerCase().includes(q)));
   $('noteCount').textContent = notes.length + '개 · 외운 것 ' + notes.filter(n => n.learned).length + '개';
   $('chips').textContent = '';
-  FILTERS.forEach(f => {
+  chips.forEach(f => {
     const b = document.createElement('button');
-    b.textContent = f; if (f === filter) b.className = 'on';
+    b.textContent = LANG[f] ? LANG[f].name : f; if (f === filter) b.className = 'on';
     b.onclick = () => { filter = f; renderNotes(); };
     $('chips').appendChild(b);
   });
@@ -591,6 +690,8 @@ function renderNotes(){
     const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = n.type;
     tg.style.cssText = 'font-size:12px;padding:1px 8px;border-radius:99px;background:var(--blueSoft);color:var(--blue);margin-left:8px;font-weight:500;vertical-align:3px';
     ex.appendChild(tg);
+    if (n.lang && LANG[n.lang] && langs.length > 1){ const lt = document.createElement('span'); lt.className = 'lt'; lt.textContent = LANG[n.lang].name; ex.appendChild(lt); }
+    ex.lang = n.lang || ''; ex.dir = 'auto';
     li.appendChild(ex);
     if (n.meaning){
       const m = document.createElement('div'); m.className = 'mean' + (quiz ? ' veil' : ''); m.textContent = n.meaning;
@@ -622,7 +723,7 @@ function renderNotes(){
 $('noteSearch').oninput = renderNotes;
 $('quiz').onchange = renderNotes;
 $('addNote').onclick = () => {
-  const ok = addNote({ expr: $('newExpr').value.trim(), meaning: $('newMean').value.trim(), type: '핵심 표현' });
+  const ok = addNote({ expr: $('newExpr').value.trim(), meaning: $('newMean').value.trim(), type: '표현' });
   if (ok){ $('newExpr').value = ''; $('newMean').value = ''; }
   $('addNote').textContent = ok ? '추가했어요 ✓' : '이미 있거나 비어 있어요';
   setTimeout(() => $('addNote').textContent = '노트에 추가', 1500);
@@ -630,35 +731,60 @@ $('addNote').onclick = () => {
 };
 $('saveLine').onclick = () => {
   const seg = S.segs[idx];
-  const ok = addNote({ expr: seg.text, type: '문장', vid: S.vid, i: idx, line: seg.text });
+  const ok = addNote({ expr: seg.text, type: '문장', lang: S.lang, vid: S.vid, i: idx, line: seg.text });
   $('saveLine').textContent = ok ? '★ 표현 노트에 저장했어요' : '★ 이미 저장된 문장이에요';
 };
 badge();
 
-/* 추천 채널 */
-const RECS = [
-  ['Learn English with TV Series', '미드 클립', '프렌즈·모던 패밀리 등 미드 장면을 표현 해설과 함께 보여줘요. 쉐도잉 입문용.', 'Learn English With TV Series'],
-  ['Friends (공식)', '미드', '짧은 장면 클립이 많아 문장 단위 연습에 좋아요. 일상 회화, 빠른 대화.', 'Friends official clips'],
-  ['The Office (공식)', '미드', '직장 대화, 인터뷰 형식 독백이 많아 또박또박 따라 하기 좋아요.', 'The Office official clips'],
-  ['Modern Family (공식)', '미드', '가족 일상 대화. 속도가 적당하고 발음이 깔끔한 편이에요.', 'Modern Family official clips'],
-  ['Movieclips', '영화', '영화 명장면 클립 모음. 감정이 실린 대사 연습에 좋아요.', 'Movieclips'],
-  ['TED', '연설', '정확한 자막이 있는 강연. 문장이 길어서 끊어 읽기 연습에 좋아요.', 'TED Talks'],
-  ['TED-Ed', '설명', '5분 내외 애니메이션 강의. 발음이 또렷하고 속도가 일정해요.', 'TED-Ed'],
-  ['대학 졸업 축사', '연설', '스티브 잡스 스탠퍼드 축사 등 유명 연설. 억양과 강조 연습에 최고.', 'commencement speech full'],
-  ['Rachel\'s English', '발음 교정', '미국 발음 원리(연음, 강세, 약모음)를 알려줘요. AI 교정 팁과 같이 보면 좋아요.', "Rachel's English"]
-];
-$('recs').textContent = '';
-RECS.forEach(([name, tag, desc, q]) => {
-  const a = document.createElement('a');
-  a.className = 'rec';
-  a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-  a.target = '_blank'; a.rel = 'noopener';
-  const b = document.createElement('b'); b.textContent = name;
-  const t = document.createElement('span'); t.className = 'tag'; t.textContent = tag;
-  const p = document.createElement('p'); p.textContent = desc;
-  a.append(b, t, p);
-  $('recs').appendChild(a);
-});
+/* 추천 채널 (유튜브 검색으로 연결). 외부 재생이 자주 막히는 방송사·영화사 공식 클립은 뺐어요. */
+const RECS = {
+  en: [
+    ['Learn English with TV Series', '미드 해설', '미드·영화 장면을 표현 해설과 함께 보여줘요. 쉐도잉 입문용.', 'Learn English With TV Series'],
+    ['BBC Learning English', '영국 영어', '짧은 회화·뉴스 영어. 또박또박한 영국 발음.', 'BBC Learning English'],
+    ['TED', '연설', '정확한 자막이 있는 강연. 문장이 길어서 끊어 읽기 연습에 좋아요.', 'TED Talks'],
+    ['TED-Ed', '설명', '5분 내외 애니메이션 강의. 발음이 또렷하고 속도가 일정해요.', 'TED-Ed'],
+    ['대학 졸업 축사', '연설', '스티브 잡스 스탠퍼드 축사 등 유명 연설. 억양과 강조 연습에 좋아요.', 'commencement speech full'],
+    ["Rachel's English", '발음', '미국 발음 원리(연음, 강세, 약모음)를 알려줘요.', "Rachel's English"]
+  ],
+  fr: [
+    ['Easy French', '길거리 인터뷰', '파리 사람들의 진짜 일상 대화. 자막이 프랑스어·영어로 함께 나와요.', 'Easy French'],
+    ['innerFrench', '쉬운 설명', '중급자를 위해 천천히 또렷하게 말하는 프랑스어.', 'innerFrench'],
+    ['Français avec Pierre', '회화·발음', '자주 쓰는 표현과 발음을 짧게 설명해요.', 'Français avec Pierre'],
+    ['TV5MONDE 프랑스어 배우기', '뉴스', '뉴스로 배우는 프랑스어. 단계별 자료가 있어요.', 'TV5MONDE apprendre le français'],
+    ['TEDx en français', '연설', '프랑스어 강연. 문장 단위 끊어 읽기 연습에 좋아요.', 'TEDx en français']
+  ],
+  es: [
+    ['Easy Spanish', '길거리 인터뷰', '스페인·중남미 사람들의 진짜 대화. 스페인어·영어 자막.', 'Easy Spanish'],
+    ['Dreaming Spanish', '쉬운 설명', '수준별로 천천히 말하는 스페인어. 초보도 따라가기 쉬워요.', 'Dreaming Spanish'],
+    ['Español con Juan', '회화', '스페인식 일상 표현을 재미있게 설명해요.', 'Español con Juan'],
+    ['TEDx en español', '연설', '스페인어 강연. 억양과 강세 연습에 좋아요.', 'TEDx en español']
+  ]
+};
+function recsFor(L){
+  const base = L.code.slice(0, 2);
+  if (RECS[base]) return RECS[base];
+  return [
+    ['Easy ' + L.en, '길거리 인터뷰', L.name + ' 원어민의 일상 대화. 자막이 함께 나오는 시리즈예요.', 'Easy ' + L.en],
+    [L.name + ' 쉬운 듣기', '쉬운 설명', '천천히 말하는 학습자용 영상(comprehensible input).', L.en + ' comprehensible input'],
+    ['TEDx · ' + L.nat, '연설', L.name + ' 강연. 자막이 있는 영상을 고르세요.', 'TEDx ' + L.nat],
+    [L.name + ' 팟캐스트', '듣기', '자막이 있는 학습용 팟캐스트 영상.', L.en + ' podcast with subtitles']
+  ];
+}
+function renderRecs(){
+  $('recs').textContent = '';
+  recsFor(langOf($('lang').value)).forEach(([name, tag, desc, q]) => {
+    const a = document.createElement('a');
+    a.className = 'rec';
+    a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+    a.target = '_blank'; a.rel = 'noopener';
+    const b = document.createElement('b'); b.textContent = name;
+    const t = document.createElement('span'); t.className = 'tag'; t.textContent = tag;
+    const p = document.createElement('p'); p.textContent = desc;
+    a.append(b, t, p);
+    $('recs').appendChild(a);
+  });
+}
+applyLang();
 
 /* 지난 연습 이어 하기 */
 const last = store.get('shadow:last', null);
