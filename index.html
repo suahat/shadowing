@@ -31,6 +31,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,"Noto Sans",sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header button{white-space:nowrap;padding:0 10px}
+header h1{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 12px}
 h1{font-size:22px;margin:0;letter-spacing:-.02em}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -110,6 +112,14 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
 .policy p{margin:10px 0 0;font-size:14px;color:var(--sub)}
 .policy b{color:var(--ink)}
 .policy a{color:var(--blue)}
+.vcard{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.vcard.sel{border-color:var(--blue);background:var(--blueSoft)}
+.vcard .vn{font-weight:700}
+.vcard .vd{color:var(--sub);font-size:13px;margin-top:2px}
+.vcard button{min-height:40px;font-size:14px;padding:0 12px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+#sayBtn.busy{opacity:.7}
 .lt{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--sub);margin-left:6px;font-weight:500;vertical-align:3px}
 </style>
 </head>
@@ -119,6 +129,7 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
   <h1>쉐도잉 노트</h1>
   <div class="row" style="flex-wrap:nowrap">
     <button id="newBtn" hidden>새 클립</button>
+    <button id="voiceBtn" aria-label="목소리 고르기" title="목소리 고르기">🎙</button>
     <button id="notesBtn">표현 노트 <span id="noteBadge"></span></button>
   </div>
 </header>
@@ -146,6 +157,7 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
       <p><b>회원가입도, 서버도 없어요.</b> 이 사이트는 정보를 따로 모으지 않고, 방문 통계 도구도 쓰지 않아요.</p>
       <p><b>내 폰에만 저장돼요.</b> 붙여넣은 스크립트, 점수, 표현 노트는 이 브라우저 저장소(localStorage)에만 남아요. 아래 버튼으로 언제든 모두 지울 수 있어요.</p>
       <p><b>목소리.</b> 따라 말하기는 브라우저의 음성 인식 기능을 써요. 이때 목소리가 브라우저 회사(안드로이드·크롬은 Google, 아이폰은 Apple) 서버로 보내져 글자로 바뀔 수 있어요. 녹음한 내 목소리는 화면을 닫으면 사라지고 어디에도 올라가지 않아요.</p>
+      <p><b>AI 목소리.</b> 🎙 목소리에서 AI 목소리를 고르면 목소리 데이터를 Hugging Face와 jsDelivr에서 한 번 받아요. 문장을 소리로 바꾸는 건 이 폰 안에서 해서, 문장은 어디에도 보내지 않아요.</p>
       <p><b>외부 서비스.</b> 영상은 유튜브 공식 플레이어(개인정보 보호 강화 모드)로 재생되고, 글꼴은 Google Fonts에서 받아요. 이 과정은 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>을 따라요.</p>
       <p><b>저작권.</b> 영상과 자막의 저작권은 각 원작자에게 있어요. 이 사이트는 영상을 저장하거나 내려받지 않고 유튜브에서 바로 재생만 해요. 개인 공부용으로 써 주세요.</p>
     </div>
@@ -170,6 +182,7 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
       <button id="hideBtn">자막 가리기</button>
       <button id="rateBtn">속도 1.0×</button>
     </div>
+    <button id="sayBtn" style="width:100%;margin-top:8px">🔊 AI 목소리로 듣기</button>
     <button class="mic" id="mic">● 따라 말하기</button>
     <label class="check"><input type="checkbox" id="keepAudio"> 내 목소리 녹음해서 다시 듣기</label>
     <p class="hint" id="keepHint" hidden>폰에 따라 녹음과 음성 인식을 함께 켜면 인식이 잘 안 될 수 있어요. 점수가 안 나오면 녹음을 꺼 주세요.</p>
@@ -192,6 +205,29 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
     <p style="margin:0 0 10px" id="reportInfo">문장을 따라 말할수록 리포트가 정확해져요.</p>
     <div class="ai" id="reportOut"></div>
   </div>
+</section>
+
+<!-- 목소리 고르기 -->
+<section id="voices" hidden>
+  <h2 style="margin-top:4px">🎙 목소리 고르기</h2>
+  <p class="hint" style="margin-top:-4px">고른 목소리가 연습 화면의 "🔊 AI 목소리로 듣기"와 표현 노트의 "🔊 듣기"에 쓰여요. 영상 소리는 그대로예요.</p>
+  <label for="vLang">언어</label>
+  <select id="vLang"></select>
+  <div id="vAI">
+    <h2>AI 목소리 <span class="lt">Kokoro</span></h2>
+    <p class="hint" style="margin-top:-4px">사람처럼 자연스러운 무료 AI 목소리예요. 처음 한 번 목소리 데이터(약 115MB)를 받아 이 폰에 저장해요. 와이파이에서 받는 걸 권해요. 받은 뒤엔 문장을 이 폰 안에서 소리로 바꿔서, 글자가 밖으로 나가지 않아요.</p>
+    <div id="vAIList"></div>
+    <div class="panel" style="margin-top:10px;margin-bottom:0">
+      <div id="vDlText">목소리 데이터: 아직 안 받았어요</div>
+      <div class="bar" id="vBar" hidden><i></i></div>
+      <button id="vDlBtn" style="width:100%;margin-top:10px">지금 받기 (약 115MB)</button>
+    </div>
+  </div>
+  <p class="hint" id="vNoAI" hidden>AI 목소리는 지금은 영어만 있어요. 이 언어는 폰에 들어 있는 목소리로 읽어 줘요.</p>
+  <h2>폰에 들어 있는 목소리</h2>
+  <p class="hint" style="margin-top:-4px">따로 받을 필요 없이 바로 돼요. 폰·브라우저마다 목록이 달라요.</p>
+  <div id="vDevList"></div>
+  <p class="hint" style="margin-top:18px">AI 목소리: <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener" style="color:var(--blue)">Kokoro-82M</a> (Apache-2.0), <a href="https://github.com/hexgrad/kokoro/tree/main/kokoro.js" target="_blank" rel="noopener" style="color:var(--blue)">kokoro.js</a> (Apache-2.0).</p>
 </section>
 
 <!-- 표현 노트 -->
@@ -306,6 +342,7 @@ const videoId = u => {
 
 /* ---------- 상태 ---------- */
 let S = null;          // { vid, segs, attempts }
+let vidErr = false;
 let idx = 0, auto = true, hide = false, rate = 1, phase = 'idle', player = null, ready = false;
 const RATES = [1, 0.85, 0.75, 0.6];
 const save = () => { if (S){ store.set('shadow:' + S.vid, S); store.set('shadow:last', S.vid); } };
@@ -316,10 +353,11 @@ function loadYT(){
   window.onYouTubeIframeAPIReady = makePlayer;
   const s = document.createElement('script');
   s.src = 'https://www.youtube.com/iframe_api';
-  s.onerror = () => $('playerMsg').textContent = '유튜브를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
+  s.onerror = () => { vidErr = true; $('playerMsg').textContent = '유튜브를 불러오지 못했어요. 아래 🔊 버튼으로 문장을 들을 수 있어요.'; };
   document.head.appendChild(s);
 }
 function makePlayer(){
+  vidErr = false;
   if (player){ player.cueVideoById(S.vid); return; }
   player = new YT.Player('yt', {
     videoId: S.vid,
@@ -329,10 +367,11 @@ function makePlayer(){
       onReady(){ ready = true; $('playerMsg').hidden = true; player.setPlaybackRate(rate); },
       onStateChange(e){ if (e.data === 1 && phase !== 'playing'){ phase = 'playing'; renderStatus(); } },
       onError(e){
+        vidErr = true;
         $('playerMsg').hidden = false;
         $('playerMsg').textContent = (e.data === 101 || e.data === 150)
-          ? '이 영상은 외부 재생이 막혀 있어요. 다른 영상으로 바꿔 주세요.'
-          : '영상을 재생할 수 없어요. 링크를 확인해 주세요.';
+          ? '이 영상은 외부 재생이 막혀 있어요. 아래 🔊 버튼으로 문장을 들을 수 있어요.'
+          : '영상을 재생할 수 없어요. 아래 🔊 버튼으로 문장을 들을 수 있어요.';
       }
     }
   });
@@ -341,6 +380,9 @@ function makePlayer(){
 function playSeg(i){
   idx = Math.max(0, Math.min(S.segs.length - 1, i));
   showResult(); render();
+  stopSay();
+  // 영상을 쓸 수 없으면 고른 목소리로 대신 읽어 줘요
+  if (vidErr){ sayCurrent(); return; }
   if (!ready) return;
   player.seekTo(S.segs[idx].start, true);
   player.playVideo();
@@ -391,6 +433,7 @@ function render(){
   if (cur) cur.scrollIntoView({ block: 'nearest' });
   renderReport();
   renderStatus();
+  renderSay();
 }
 
 function renderReport(){
@@ -523,6 +566,7 @@ function srErrorMessage(err){
 function startMic(){
   if (!SR){ alertBox(noSRMessage()); return; }
   if (ready && player.getPlayerState() === 1) player.pauseVideo();
+  stopSay();
   const target = idx;
   let finalText = '', interim = '', errMsg = '';
   rec = new SR();
@@ -590,7 +634,7 @@ $('line').onclick = () => { if (hide){ $('line').classList.toggle('hide'); } };
 try{ localStorage.removeItem('shadow:key'); }catch(e){}
 
 /* 언어 고르기 */
-LANGS.forEach(l => { const o = document.createElement('option'); o.value = l.code; o.textContent = l.name + (l.nat !== l.name ? ' · ' + l.nat : ''); $('lang').appendChild(o); });
+LANGS.forEach(l => { for (const id of ['lang', 'vLang']){ const o = document.createElement('option'); o.value = l.code; o.textContent = l.name + (l.nat !== l.name ? ' · ' + l.nat : ''); $(id).appendChild(o); } });
 $('lang').value = LANG[store.get('shadow:lang', '')] ? store.get('shadow:lang') : 'en-US';
 function applyLang(){
   const L = langOf($('lang').value);
@@ -628,16 +672,23 @@ $('startBtn').onclick = () => {
 let curView = 'setup', backView = 'setup';
 function view(v){
   if (v !== 'practice' && ready) player.pauseVideo();
-  if (v === 'notes' && curView !== 'notes') backView = curView;
+  if ((v === 'notes' || v === 'voices') && curView !== 'notes' && curView !== 'voices') backView = curView;
   curView = v;
-  for (const k of ['setup', 'practice', 'notes']) $(k).hidden = k !== v;
+  for (const k of ['setup', 'practice', 'notes', 'voices']) $(k).hidden = k !== v;
+  if (v !== 'practice') stopSay();
+  $('voiceBtn').firstChild.textContent = v === 'voices' ? '← 돌아가기' : '🎙';
+  $('voiceBtn').classList.toggle('on', v === 'voices');
+  if (v === 'voices'){ $('vLang').value = S && backView === 'practice' ? S.lang : $('lang').value; renderVoices(); }
+  if (v === 'practice') renderSay();
   $('newBtn').hidden = v !== 'practice';
   $('notesBtn').firstChild.textContent = v === 'notes' ? '← 돌아가기 ' : '표현 노트 ';
   if (v === 'notes') renderNotes();
   window.scrollTo(0, 0);
 }
 $('newBtn').onclick = () => view('setup');
-$('notesBtn').onclick = () => view(curView === 'notes' ? (backView === 'practice' && S ? 'practice' : 'setup') : 'notes');
+const goBack = () => view(backView === 'practice' && S ? 'practice' : 'setup');
+$('notesBtn').onclick = () => curView === 'notes' ? goBack() : view('notes');
+$('voiceBtn').onclick = () => curView === 'voices' ? goBack() : view('voices');
 
 function open(){
   if (!LANG[S.lang]) S.lang = 'en-US';
@@ -647,8 +698,216 @@ function open(){
   view('practice');
   $('setupErr').textContent = '';
   phase = 'idle'; render(); showResult();
+  vidErr = false; $('playerMsg').textContent = '영상 불러오는 중…'; $('playerMsg').hidden = ready;
   if (ready) player.cueVideoById(S.vid); else loadYT();
 }
+
+/* ---------- 목소리 (🎙 목소리 고르기) ---------- */
+// AI 목소리: Kokoro-82M을 폰 안에서 돌려요(tts-worker.js). 영어만.
+// 폰 목소리: 브라우저 speechSynthesis. 모든 언어.
+// 고른 목소리는 언어마다 shadow:voice 에 저장: 'k:af_heart' 또는 'd:<목소리 이름>' ('d:' = 폰 기본)
+const KOKORO = [
+  { id: 'af_heart', name: 'Heart', desc: '미국 · 여성 · 따뜻하고 또렷해요 (가장 자연스러움)', accent: 'en-US' },
+  { id: 'am_michael', name: 'Michael', desc: '미국 · 남성 · 차분해요', accent: 'en-US' },
+  { id: 'bf_emma', name: 'Emma', desc: '영국 · 여성 · 부드러워요', accent: 'en-GB' },
+  { id: 'bm_george', name: 'George', desc: '영국 · 남성 · 낮고 단정해요', accent: 'en-GB' }
+];
+const SAMPLE = { 'en-US': "Hi! Let's practice this sentence together.", 'en-GB': "Hello! Shall we practise this sentence together?" };
+const isEn = c => /^en/.test(c);
+let voiceMap = store.get('shadow:voice', {});
+const voiceFor = c => voiceMap[c] || (isEn(c) && store.get('shadow:kready', false) ? 'k:' + (c === 'en-GB' ? 'bf_emma' : 'af_heart') : 'd:');
+function setVoice(c, v){ voiceMap[c] = v; store.set('shadow:voice', voiceMap); }
+function voiceLabel(c){
+  const v = voiceFor(c);
+  if (v.startsWith('k:')){ const k = KOKORO.find(x => x.id === v.slice(2)); return k ? k.name : 'AI'; }
+  return v.length > 2 ? v.slice(2).replace(/^(Google|Microsoft|Samsung)\s+/, '').replace(/\s*\(.*\)$/, '') : '폰 목소리';
+}
+
+// 하나의 <audio>를 계속 써요. 아이폰은 사용자가 누른 순간 한 번 재생해 둬야 나중에 소리가 나요.
+const ttsAudio = new Audio();
+ttsAudio.preload = 'auto';
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+function unlockAudio(){ try{ ttsAudio.src = SILENT; const p = ttsAudio.play(); if (p) p.catch(() => {}); }catch(e){} }
+
+// AI 목소리 작업자
+let worker = null, kState = store.get('shadow:kready', false) ? 'cached' : 'none', kProg = 0, kErr = '';
+const pending = {}; let reqId = 0;
+const ttsMem = new Map();      // 'voice|speed|text' → Promise<blob URL>
+function getWorker(){
+  if (worker) return worker;
+  try{ worker = new Worker('tts-worker.js', { type: 'module' }); }
+  catch(e){ kState = 'fail'; kErr = '이 브라우저에서는 AI 목소리를 쓸 수 없어요.'; renderVoiceDl(); return null; }
+  worker.onmessage = e => {
+    const m = e.data;
+    if (m.type === 'progress'){ if (kState !== 'ready'){ kState = 'loading'; kProg = m.total ? m.loaded / m.total : 0; renderVoiceDl(); } }
+    else if (m.type === 'ready'){ kState = 'ready'; store.set('shadow:kready', true); renderVoiceDl(); renderSay(); }
+    else if (m.type === 'error'){ kState = 'fail'; kErr = m.message; renderVoiceDl(); renderSay(); }
+    else if (m.type === 'done' || m.type === 'fail'){
+      const p = pending[m.id]; if (!p) return; delete pending[m.id];
+      if (m.type === 'done') p.res(new Blob([m.buf], { type: 'audio/wav' })); else p.rej(new Error(m.message));
+    }
+  };
+  worker.onerror = () => { kState = 'fail'; kErr = 'AI 목소리를 불러오지 못했어요.'; renderVoiceDl(); renderSay(); };
+  return worker;
+}
+function loadKokoro(){ const w = getWorker(); if (!w) return; if (kState !== 'ready'){ kState = 'loading'; renderVoiceDl(); } w.postMessage({ type: 'load' }); }
+// 같은 문장을 두 번 만들지 않도록 만드는 중인 것도 기억해요
+function kokoroUrl(text, voice, speed){
+  const k = voice + '|' + speed + '|' + text;
+  if (!ttsMem.has(k)){
+    const pr = makeKokoro(k, text, voice, speed);
+    ttsMem.set(k, pr);
+    pr.catch(() => ttsMem.delete(k));
+  }
+  return ttsMem.get(k);
+}
+async function makeKokoro(k, text, voice, speed){
+  let blob = null, cache = null;
+  try{ cache = await caches.open('shadow-tts'); const r = await cache.match('tts/' + encodeURIComponent(k)); if (r) blob = await r.blob(); }catch(e){}
+  if (!blob){
+    const w = getWorker(); if (!w) throw new Error(kErr);
+    if (kState !== 'ready' && kState !== 'loading') loadKokoro();
+    const id = ++reqId;
+    blob = await new Promise((res, rej) => { pending[id] = { res, rej }; w.postMessage({ type: 'gen', id, text, voice, speed }); });
+    try{ if (cache) await cache.put('tts/' + encodeURIComponent(k), new Response(blob, { headers: { 'Content-Type': 'audio/wav' } })); }catch(e){}
+  }
+  return URL.createObjectURL(blob);
+}
+
+// 폰 목소리
+const synth = window.speechSynthesis || null;
+let devVoices = [];
+function loadDevVoices(){ if (synth){ devVoices = synth.getVoices(); if (curView === 'voices') renderVoices(); } }
+if (synth){ loadDevVoices(); synth.onvoiceschanged = loadDevVoices; }
+const langVoices = c => {
+  const base = c.slice(0, 2).toLowerCase(), norm = v => v.lang.replace('_', '-').toLowerCase();
+  return devVoices.filter(v => norm(v).startsWith(base)).sort((a, b) => (norm(b) === c.toLowerCase()) - (norm(a) === c.toLowerCase()) || (b.localService === false) - (a.localService === false) || a.name.localeCompare(b.name));
+};
+function speakDevice(text, c, name, onend){
+  if (!synth){ onend && onend('이 브라우저는 읽어 주기 기능이 없어요.'); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = c; u.rate = rate;
+  const vs = langVoices(c), v = (name && vs.find(x => x.name === name)) || vs[0];
+  if (v) u.voice = v;
+  u.onend = () => onend && onend();
+  u.onerror = e => onend && onend(e.error === 'interrupted' || e.error === 'canceled' ? '' : '폰 목소리로 읽지 못했어요.');
+  synth.speak(u);
+}
+
+// 공통: 고른 목소리로 읽기. onstate('busy'|'play'|'end', 메시지)
+let sayTok = 0;
+function stopSay(){ sayTok++; try{ ttsAudio.pause(); }catch(e){} if (synth) synth.cancel(); }
+function say(text, c, onstate, forceVoice){
+  stopSay();
+  const tok = sayTok, v = forceVoice || voiceFor(c), st = onstate || (() => {});
+  if (v.startsWith('k:') && isEn(c)){
+    unlockAudio();
+    st('busy');
+    kokoroUrl(text, v.slice(2), Math.round(rate * 100) / 100).then(url => {
+      if (tok !== sayTok) return;
+      ttsAudio.src = url;
+      ttsAudio.onended = () => { if (tok === sayTok) st('end'); };
+      const p = ttsAudio.play(); st('play');
+      if (p) p.catch(() => { if (tok === sayTok) st('end', '소리를 재생하지 못했어요. 한 번 더 눌러 주세요.'); });
+    }).catch(err => {
+      if (tok !== sayTok) return;
+      // AI 목소리가 안 되면 폰 목소리로 대신 읽어요
+      st('play', 'AI 목소리를 쓸 수 없어서 폰 목소리로 읽어요.');
+      speakDevice(text, c, '', m => { if (tok === sayTok) st('end', m); });
+    });
+    return;
+  }
+  st('play');
+  speakDevice(text, c, v.slice(2), m => { if (tok === sayTok) st('end', m); });
+}
+// 다음 문장들을 미리 만들어 두면 누를 때 바로 나와요
+function prefetch(c, texts){
+  const v = voiceFor(c);
+  if (!v.startsWith('k:') || !isEn(c) || kState !== 'ready') return;
+  texts.filter(Boolean).forEach(t => kokoroUrl(t, v.slice(2), Math.round(rate * 100) / 100).catch(() => {}));
+}
+
+/* 연습 화면의 🔊 버튼 */
+function renderSay(){
+  if (!S || curView !== 'practice') return;
+  if (kState === 'cached' && isEn(S.lang) && voiceFor(S.lang).startsWith('k:')) loadKokoro();
+  prefetch(S.lang, [S.segs[idx] && S.segs[idx].text, S.segs[idx + 1] && S.segs[idx + 1].text]);
+  if ($('sayBtn').classList.contains('busy')) return;
+  $('sayBtn').textContent = '🔊 ' + voiceLabel(S.lang) + ' 목소리로 듣기';
+}
+function sayCurrent(){
+  if (!S) return;
+  if (ready && player.getPlayerState() === 1) player.pauseVideo();
+  const b = $('sayBtn'), i = idx;
+  say(S.segs[i].text, S.lang, (s, msg) => {
+    b.classList.toggle('busy', s === 'busy');
+    if (s === 'busy') b.textContent = kState === 'loading' ? `목소리 데이터 받는 중… ${Math.round(kProg * 100)}%` : '목소리 만드는 중…';
+    else { b.classList.remove('busy'); renderSay(); }
+    if (s === 'play'){ phase = 'playing'; renderStatus(); prefetch(S.lang, [S.segs[i + 1] && S.segs[i + 1].text, S.segs[i + 2] && S.segs[i + 2].text]); }
+    if (s === 'end'){ if (idx === i){ phase = 'turn'; renderStatus(); } if (msg) alertBox(msg); }
+  });
+}
+
+/* 목소리 고르기 화면 */
+function renderVoiceDl(){
+  const t = $('vDlText'), bar = $('vBar'), btn = $('vDlBtn');
+  bar.hidden = kState !== 'loading';
+  bar.firstChild.style.width = Math.round(kProg * 100) + '%';
+  btn.hidden = kState === 'ready' || kState === 'loading';
+  if (kState === 'ready') t.textContent = '목소리 데이터: 받았어요 ✓ 이제 AI 목소리를 쓸 수 있어요.';
+  else if (kState === 'loading') t.textContent = `목소리 데이터 받는 중… ${Math.round(kProg * 100)}% (화면을 닫지 마세요)`;
+  else if (kState === 'cached'){ t.textContent = '목소리 데이터: 받아 둔 게 있어요. 처음 읽을 때 불러와요.'; btn.textContent = '지금 불러오기'; }
+  else if (kState === 'fail'){ t.textContent = '목소리 데이터를 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.' + (kErr ? ' (' + kErr.slice(0, 80) + ')' : ''); btn.textContent = '다시 받기'; }
+  else { t.textContent = '목소리 데이터: 아직 안 받았어요'; btn.textContent = '지금 받기 (약 115MB)'; }
+  if (S && curView === 'practice' && $('sayBtn').classList.contains('busy') && kState === 'loading') $('sayBtn').textContent = `목소리 데이터 받는 중… ${Math.round(kProg * 100)}%`;
+}
+let previewBtn = null;
+function preview(btn, fn){
+  if (previewBtn === btn){ stopSay(); btn.textContent = '▶ 듣기'; previewBtn = null; return; }
+  if (previewBtn) previewBtn.textContent = '▶ 듣기';
+  previewBtn = btn; btn.textContent = '■ 멈춤';
+  fn(() => { if (previewBtn === btn){ btn.textContent = '▶ 듣기'; previewBtn = null; } });
+}
+function vcard(name, desc, selected, onPreview, onPick){
+  const d = document.createElement('div'); d.className = 'vcard' + (selected ? ' sel' : '');
+  const info = document.createElement('div');
+  const n = document.createElement('div'); n.className = 'vn'; n.textContent = name;
+  const s = document.createElement('div'); s.className = 'vd'; s.textContent = desc;
+  info.append(n, s);
+  const pv = document.createElement('button'); pv.textContent = '▶ 듣기';
+  pv.onclick = () => preview(pv, onPreview);
+  const pk = document.createElement('button'); pk.textContent = selected ? '✓ 사용 중' : '고르기';
+  if (selected) pk.className = 'on';
+  pk.onclick = onPick;
+  d.append(info, pv, pk);
+  return d;
+}
+function renderVoices(){
+  const c = $('vLang').value, cur = voiceFor(c), en = isEn(c);
+  $('vAI').hidden = !en; $('vNoAI').hidden = en;
+  const al = $('vAIList'); al.textContent = '';
+  if (en) KOKORO.slice().sort((a, b) => (b.accent === c) - (a.accent === c)).forEach(k => {
+    al.appendChild(vcard(k.name, k.desc, cur === 'k:' + k.id,
+      done => { stopSay(); ttsAudio.src = 'voices/' + k.id + '.mp3'; ttsAudio.onended = done; ttsAudio.play().catch(done); },
+      () => { setVoice(c, 'k:' + k.id); if (kState !== 'ready') loadKokoro(); renderVoices(); }));
+  });
+  const dl = $('vDevList'); dl.textContent = '';
+  const sample = SAMPLE[c] || langOf(c).ex.split('|').join(' ');
+  dl.appendChild(vcard('폰 기본 목소리', '이 폰이 고른 ' + langOf(c).name + ' 목소리', cur === 'd:',
+    done => speakDevice(sample, c, '', done), () => { setVoice(c, 'd:'); renderVoices(); }));
+  const vs = langVoices(c);
+  vs.slice(0, 12).forEach(v => {
+    dl.appendChild(vcard(v.name.replace(/\s*\(.*\)$/, ''), v.lang + (v.localService === false ? ' · 인터넷 필요' : ''), cur === 'd:' + v.name,
+      done => speakDevice(sample, c, v.name, done), () => { setVoice(c, 'd:' + v.name); renderVoices(); }));
+  });
+  if (!synth) dl.appendChild(Object.assign(document.createElement('p'), { className: 'hint', textContent: '이 브라우저는 폰 목소리를 지원하지 않아요.' }));
+  else if (!vs.length) dl.appendChild(Object.assign(document.createElement('p'), { className: 'hint', textContent: '이 폰에서 ' + langOf(c).name + ' 목소리를 찾지 못했어요. 안드로이드는 설정 → 일반 → 텍스트 음성 변환에서 언어 데이터를 받을 수 있어요.' }));
+  renderVoiceDl();
+}
+$('vDlBtn').onclick = loadKokoro;
+$('vLang').onchange = () => { stopSay(); renderVoices(); };
+$('sayBtn').onclick = sayCurrent;
 
 /* ---------- 표현 노트 ---------- */
 let notes = store.get('shadow:notes', []);
@@ -706,6 +965,12 @@ function renderNotes(){
       go.onclick = () => { const c = store.get('shadow:' + n.vid, null); if (!c) return; S = c; audioUrls = {}; open(); playSeg(n.i); };
       row.appendChild(go);
     }
+    const sp = document.createElement('button'); sp.textContent = '🔊 듣기';
+    sp.onclick = () => say(n.expr + (n.example ? '. ' + n.example : ''), LANG[n.lang] ? n.lang : (LANG[$('lang').value] ? $('lang').value : 'en-US'), (st, msg) => {
+      sp.textContent = st === 'busy' ? '만드는 중…' : st === 'play' ? '🔊 듣는 중' : '🔊 듣기';
+      if (msg && st === 'end') sp.textContent = '🔊 다시';
+    });
+    row.appendChild(sp);
     const lr = document.createElement('button'); lr.textContent = n.learned ? '다시 외우기' : '외웠어요 ✓';
     lr.onclick = () => { n.learned = !n.learned; saveNotes(); renderNotes(); };
     const del = document.createElement('button'); del.textContent = delArm === n.id ? '정말 삭제?' : '삭제';
