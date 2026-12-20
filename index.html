@@ -55,6 +55,11 @@ label{display:block;font-weight:500;margin:14px 0 6px}
 .status.turn{color:var(--rec)}
 .line{font-size:clamp(20px,5.4vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:10px 0 14px;transition:filter .2s}
 .line.hide{filter:blur(9px);user-select:none}
+.ko{color:var(--sub);font-size:16px;line-height:1.5;margin:-6px 0 14px;min-height:1.5em}
+.ko .tag,.list .kt .tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.ko.veil,.list .kt.veil{color:transparent;background:var(--panel);border-radius:8px;cursor:pointer;user-select:none}
+.ko.veil .tag,.list .kt.veil .tag{border-color:transparent}
+.list .kt{grid-column:2;color:var(--sub);font-size:14px;margin-top:-6px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row>button{flex:1 1 auto}
 .mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:12px;border-radius:30px;background:var(--rec);border-color:var(--rec);color:#fff;font-weight:700;font-size:17px}
@@ -144,6 +149,12 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
     <label for="script" id="scriptLabel">영어 스크립트 (시간 포함)</label>
     <textarea id="script" placeholder="0:01&#10;How you doin'?&#10;0:03&#10;I'm fine, thanks.&#10;&#10;또는 .srt 자막 내용을 그대로 붙여넣기"></textarea>
     <p class="hint">PC 유튜브에서 영상 설명란 → '스크립트 표시' → 전체 드래그해서 복사 후 붙여넣으면 돼요. .srt 자막도 됩니다.</p>
+    <details id="koBox" style="margin-top:12px">
+      <summary>한국어 해석 자막 붙여넣기 (선택)</summary>
+      <textarea id="koScript" lang="ko" placeholder="0:01&#10;잘 지냈어?&#10;0:03&#10;응, 잘 지냈어, 고마워.&#10;&#10;또는 한국어 .srt 자막"></textarea>
+      <p class="hint">유튜브 '스크립트 표시'에서 자막 언어를 한국어로 바꾼 뒤(자동 번역 자막도 돼요) 똑같이 복사해 붙여넣으면, 시간에 맞춰 문장 밑에 해석이 나와요.</p>
+    </details>
+    <label class="check"><input type="checkbox" id="mtOn" checked> 해석이 없는 문장은 무료 자동 번역으로 채우기</label>
     <label class="check"><input type="checkbox" id="merge" checked> 짧은 조각을 문장 단위로 합치기</label>
     <button class="primary" id="startBtn" style="width:100%;margin-top:14px">쉐도잉 시작</button>
     <p class="hint" id="setupErr"></p>
@@ -157,6 +168,7 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
       <p><b>회원가입도, 서버도 없어요.</b> 이 사이트는 정보를 따로 모으지 않고, 방문 통계 도구도 쓰지 않아요.</p>
       <p><b>내 폰에만 저장돼요.</b> 붙여넣은 스크립트, 점수, 표현 노트는 이 브라우저 저장소(localStorage)에만 남아요. 아래 버튼으로 언제든 모두 지울 수 있어요.</p>
       <p><b>목소리.</b> 따라 말하기는 브라우저의 음성 인식 기능을 써요. 이때 목소리가 브라우저 회사(안드로이드·크롬은 Google, 아이폰은 Apple) 서버로 보내져 글자로 바뀔 수 있어요. 녹음한 내 목소리는 화면을 닫으면 사라지고 어디에도 올라가지 않아요.</p>
+      <p><b>자동 번역.</b> 해석 자막을 붙여넣지 않은 문장은 무료 번역 서비스 <a href="https://mymemory.translated.net/doc/spec.php" target="_blank" rel="noopener">MyMemory</a>에 그 문장 글자만 보내 한국어로 바꿔 와요. 원하지 않으면 시작 화면에서 "무료 자동 번역" 체크를 끄세요. 받은 해석은 이 폰에만 저장돼요.</p>
       <p><b>AI 목소리.</b> 🎙 목소리에서 AI 목소리를 고르면 목소리 데이터를 Hugging Face와 jsDelivr에서 한 번 받아요. 문장을 소리로 바꾸는 건 이 폰 안에서 해서, 문장은 어디에도 보내지 않아요.</p>
       <p><b>외부 서비스.</b> 영상은 유튜브 공식 플레이어(개인정보 보호 강화 모드)로 재생되고, 글꼴은 Google Fonts에서 받아요. 이 과정은 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>을 따라요.</p>
       <p><b>저작권.</b> 영상과 자막의 저작권은 각 원작자에게 있어요. 이 사이트는 영상을 저장하거나 내려받지 않고 유튜브에서 바로 재생만 해요. 개인 공부용으로 써 주세요.</p>
@@ -172,6 +184,7 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
   <div class="card">
     <div class="meta"><span><span id="langTag"></span><span id="pos">1 / 1</span></span><span class="status" id="status">재생 전</span></div>
     <div class="line" id="line" dir="auto"></div>
+    <div class="ko" id="lineKo" lang="ko"></div>
     <div class="row">
       <button id="prev">◀ 이전</button>
       <button id="replay" class="primary">↻ 듣기</button>
@@ -181,6 +194,7 @@ select{width:100%;border:1px solid var(--line);background:var(--bg);border-radiu
       <button id="autoBtn" class="on">자동 멈춤</button>
       <button id="hideBtn">자막 가리기</button>
       <button id="rateBtn">속도 1.0×</button>
+      <button id="koBtn">해석 가리기</button>
     </div>
     <button id="sayBtn" style="width:100%;margin-top:8px">🔊 AI 목소리로 듣기</button>
     <button class="mic" id="mic">● 따라 말하기</button>
@@ -409,12 +423,65 @@ function renderStatus(){
   st.textContent = phase === 'turn' ? '내 차례! 따라 말해 보세요' : phase === 'playing' ? '듣는 중' : '재생 전';
   if (phase === 'turn' && idx === S.segs.length - 1) st.textContent = '마지막 문장! 끝나면 리포트를 받아 보세요';
 }
+/* ---------- 한국어 해석 ---------- */
+// 1) 붙여넣은 한국어 자막을 시간으로 맞춰 붙여요. 2) 없으면 MyMemory 무료 번역(그 문장 글자만 보냄).
+let koHide = !!store.get('shadow:koHide', false);
+const isKoLang = () => !S || /^ko/.test(S.lang);
+function attachKo(segs, ko){
+  if (!ko.length) return;
+  segs.forEach((s, i) => {
+    const end = segs[i + 1] ? Math.max(s.end, segs[i + 1].start) : Infinity;
+    const parts = ko.filter(k => { const mid = (k.start + Math.min(k.end, k.start + 8)) / 2; return mid >= s.start - 0.3 && mid < end - 0.3; }).map(k => k.text);
+    if (parts.length){ s.ko = parts.join(' '); s.koSrc = 'sub'; }
+  });
+}
+let mtBusy = {}, mtStop = false;
+function mtLang(c){ return /^(zh|pt)/.test(c) ? c : c.slice(0, 2); }
+async function translateSeg(seg){
+  if (seg.ko || mtStop || isKoLang() || !store.get('shadow:mt', true)) return;
+  const k = seg.start + '|' + seg.text; if (mtBusy[k]) return; mtBusy[k] = 1;
+  const owner = S;
+  try{
+    const q = seg.text.length > 480 ? seg.text.slice(0, 480) : seg.text;
+    const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + mtLang(S.lang) + '|ko');
+    const j = await r.json();
+    const t = j && j.responseData && String(j.responseData.translatedText || '');
+    if (j.quotaFinished || j.responseStatus == 429 || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(t)){ mtStop = 'quota'; }
+    else if (j.responseStatus == 200 && t){
+      const div = document.createElement('textarea'); div.innerHTML = t; // &#39; 같은 문자 되돌리기
+      seg.ko = div.value; seg.koSrc = 'mt';
+      if (owner === S) save();
+    }
+  }catch(e){ mtStop = mtStop || 'net'; setTimeout(() => { if (mtStop === 'net') mtStop = false; }, 15000); }
+  delete mtBusy[k];
+  if (owner === S && curView === 'practice') render();
+}
+function renderKo(seg){
+  const el = $('lineKo');
+  el.textContent = '';
+  el.hidden = isKoLang();
+  if (isKoLang()) return;
+  if (seg.ko){
+    el.append(seg.ko);
+    if (seg.koSrc === 'mt'){ const t = document.createElement('span'); t.className = 'tag'; t.textContent = '자동 번역'; el.appendChild(t); }
+  } else if (!store.get('shadow:mt', true)) el.textContent = '';
+  else if (mtStop === 'quota') el.textContent = '오늘 무료 번역 한도를 다 썼어요. 내일 다시 되거나, 한국어 자막을 붙여넣어 주세요.';
+  else if (mtStop === 'net') el.textContent = '번역을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
+  else el.textContent = '해석 불러오는 중…';
+  el.className = 'ko' + (koHide && seg.ko ? ' veil' : '');
+  // 지금 문장과 다음 두 문장을 미리 번역
+  for (let j = idx; j < Math.min(S.segs.length, idx + 3); j++) translateSeg(S.segs[j]);
+}
 function render(){
   const seg = S.segs[idx];
   $('pos').textContent = (idx + 1) + ' / ' + S.segs.length;
   $('line').textContent = seg.text;
   $('saveLine').textContent = notes.some(x => key(x.expr) === key(seg.text)) ? '★ 표현 노트에 저장된 문장' : '☆ 이 문장 표현 노트에 저장';
   $('line').className = 'line' + (hide ? ' hide' : '');
+  renderKo(seg);
+  $('koBtn').classList.toggle('on', koHide);
+  $('koBtn').textContent = koHide ? '해석 보이기' : '해석 가리기';
+  $('koBtn').hidden = isKoLang();
   const ul = $('list');
   ul.textContent = '';
   S.segs.forEach((s, i) => {
@@ -426,6 +493,7 @@ function render(){
     const sc = document.createElement('span'); sc.className = 's'; sc.textContent = a ? a.score + '점' : '';
     if (a) sc.style.color = a.score >= 80 ? 'var(--ok)' : a.score >= 50 ? 'var(--ink)' : 'var(--miss)';
     li.append(n, t, sc);
+    if (s.ko && !isKoLang()){ const k = document.createElement('span'); k.className = 'kt' + (koHide ? ' veil' : ''); k.lang = 'ko'; k.textContent = s.ko; li.appendChild(k); }
     li.onclick = () => playSeg(i);
     ul.appendChild(li);
   });
@@ -629,6 +697,10 @@ $('rateBtn').onclick = () => {
   if (ready) player.setPlaybackRate(rate);
 };
 $('line').onclick = () => { if (hide){ $('line').classList.toggle('hide'); } };
+$('koBtn').onclick = () => { koHide = !koHide; store.set('shadow:koHide', koHide); render(); };
+$('lineKo').onclick = () => { if (koHide && $('lineKo').textContent) $('lineKo').classList.toggle('veil'); };
+$('mtOn').checked = store.get('shadow:mt', true);
+$('mtOn').onchange = () => { store.set('shadow:mt', $('mtOn').checked); if (S && curView === 'practice') render(); };
 
 // 예전 버전에서 저장한 API 키는 더 쓰지 않으니 지움
 try{ localStorage.removeItem('shadow:key'); }catch(e){}
@@ -665,6 +737,7 @@ $('startBtn').onclick = () => {
   if (!vid){ $('setupErr').textContent = '유튜브 링크를 확인해 주세요.'; return; }
   if (!segs.length){ $('setupErr').textContent = '스크립트에서 시간과 문장을 찾지 못했어요. 시간(0:01)이 포함된 형태로 붙여넣어 주세요.'; return; }
   if ($('merge').checked) segs = mergeSegs(segs);
+  attachKo(segs, parseScript($('koScript').value));
   S = { vid, segs, attempts: {}, lang: $('lang').value };
   idx = 0; audioUrls = {};
   open();
@@ -996,7 +1069,7 @@ $('addNote').onclick = () => {
 };
 $('saveLine').onclick = () => {
   const seg = S.segs[idx];
-  const ok = addNote({ expr: seg.text, type: '문장', lang: S.lang, vid: S.vid, i: idx, line: seg.text });
+  const ok = addNote({ expr: seg.text, meaning: seg.ko || '', type: '문장', lang: S.lang, vid: S.vid, i: idx, line: seg.text });
   $('saveLine').textContent = ok ? '★ 표현 노트에 저장했어요' : '★ 이미 저장된 문장이에요';
 };
 badge();
